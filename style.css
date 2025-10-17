@@ -1,0 +1,603 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;600&display=swap');
+
+/* ===== CSS ПЕРЕМЕННЫЕ ===== */
+:root {
+    /* ЦВЕТА */
+    --color-primary: #ffa731;
+    --color-primary-light: #ffc372;
+    --color-accent: #f59e0b;
+    --color-accent-light: #fbbf24;
+    
+    --color-text-dark: #1f2937;
+    --color-text-medium: #1f2937;
+    --color-text-white: #ffffff;
+    
+    --color-bg-main: #fff8f0;
+    --color-bg-alt: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    --color-bg-cards: #ffffff;
+    --color-bg-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --color-bg-dark: #1f2937;
+    
+    --color-border: #e5e7eb;
+    --color-border-dashed: #ffa731;
+    
+    /* ТЕНИ */
+    --shadow-regular: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-button: 0 4px 15px rgba(245, 158, 11, 0.4);
+    
+    /* РАЗМЕРЫ */
+    --border-radius: 12px;
+    --border-radius-small: 8px;
+}
+
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--color-bg-main);
+    color: var(--color-text-dark);
+    line-height: 1.7;
+    font-size: 19px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ===== КОМПОНЕНТЫ СЕТКИ ===== */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* ===== СЕКЦИИ ===== */
+.section {
+    padding: 60px 0;
+    background-color: var(--color-bg-main);
+}
+
+.section-alt {
+    background: var(--color-bg-alt);
+}
+
+/* ===== ЗАГОЛОВКИ ===== */
+.section-title-full {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    font-size: clamp(34px, 5vw, 44px);
+    font-weight: 700;
+    margin-bottom: 50px;
+    padding: 25px 0;
+    position: relative;
+    background: var(--color-bg-alt);
+    color: var(--color-text-dark);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-regular);
+}
+
+.section-alt .section-title-full {
+    background: var(--color-bg-main);
+    color: var(--color-text-dark);
+}
+
+.section-subtitle {
+    text-align: left;
+    font-size: 20px;
+    color: var(--color-text-dark);
+    margin-bottom: 40px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+/* ===== ГЕРОЙ СЕКЦИЯ ===== */
+.hero {
+    background: var(--color-bg-hero);
+    color: var(--color-text-white);
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,50 Q250,30 500,50 T1000,50 V100 H0 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: cover;
+}
+
+.hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(42px, 6vw, 64px);
+    font-weight: 800;
+    margin-bottom: 20px;
+    position: relative;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.hero p {
+    font-size: clamp(22px, 3vw, 26px);
+    font-weight: 400;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    opacity: 0.95;
+}
+
+/* ===== КАРТОЧКИ ===== */
+.intro-text-wrapper,
+.program-box,
+.production-card,
+.benefit-card,
+.cta-final {
+    background: var(--color-bg-cards);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-regular);
+    border: 1px solid var(--color-border);
+}
+
+.intro-text-wrapper {
+    position: relative;
+}
+
+.intro-text-wrapper img {
+    float: left;
+    margin-right: 25px;
+    margin-bottom: 15px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 167, 49, 0.2);
+    shape-outside: circle(50%);
+}
+
+.intro-text-wrapper h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: var(--color-text-dark);
+}
+
+.intro-text-wrapper p {
+    margin-bottom: 18px;
+    color: var(--color-text-medium);
+}
+
+/* ===== ПРЕИМУЩЕСТВА ===== */
+.benefits-section {
+    padding: 40px 0;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.benefit-card {
+    padding: 30px 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.benefit-card .icon {
+    font-size: 72px;
+    margin-bottom: 0px;
+    display: block;
+}
+
+.benefit-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.benefit-card p {
+    color: var(--color-text-medium);
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+/* ===== МЕДИА КОНТЕЙНЕРЫ ===== */
+.media-container img,
+.media-container video {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-regular);
+    transition: transform 0.3s ease;
+}
+
+.media-container:hover img,
+.media-container:hover video {
+    transform: scale(1.02);
+}
+
+/* ===== СПИСКИ ===== */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    margin-bottom: 12px;
+    padding-left: 28px;
+    position: relative;
+    color: var(--color-text-medium);
+}
+
+ul li::before {
+    content: '🔸';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: bold;
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Варианты списков */
+.checklist li {
+    color: var(--color-text-dark);
+}
+
+.checklist li::before {
+    content: '✓';
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    background: var(--color-primary);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 0;
+    top: 2px;
+}
+
+.expert-list li::before {
+    content: '🔹';
+    color: var(--color-accent);
+    font-size: 16px;
+    background: none;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 3px;
+}
+
+/* ===== ВЫДЕЛЕНИЕ ТЕКСТА ===== */
+.highlight {
+    background: linear-gradient(120deg, var(--color-accent-light) 0%, var(--color-accent-light) 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: 0 0;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+/* ===== ТАЙМЛАЙН ===== */
+.program-timeline {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 40px 30px !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    border: none !important;
+    height: 100%;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.program-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.program-timeline h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    margin-bottom: 15px !important;
+    color: white !important;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.timeline {
+    position: relative;
+    padding: 10px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, 
+        rgba(255, 255, 255, 0.8) 0%, 
+        rgba(255, 167, 49, 0.8) 50%, 
+        rgba(255, 255, 255, 0.8) 100%);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(255, 167, 49, 0.4);
+}
+
+.timeline-item {
+    margin-bottom: 15px;
+    position: relative;
+    padding-left: 60px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 
+        0 0 0 2px var(--color-primary),
+        0 4px 12px rgba(255, 167, 49, 0.5);
+    z-index: 2;
+}
+
+.timeline-item strong {
+    display: block;
+    font-size: 18px !important;
+    color: white !important;
+    margin-bottom: 8px !important;
+    font-weight: 700 !important;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 16px;
+    border-radius: var(--border-radius-small);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.timeline-item span {
+    font-size: 16px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    line-height: 1.6 !important;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: var(--border-radius-small);
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Связанные блоки в таймлайне */
+.timeline-item.connected-block {
+    padding-left: 60px !important;
+    margin-bottom: 30px !important;
+}
+
+.timeline-item.connected-block strong,
+.timeline-item.connected-block span {
+    background: rgba(255, 167, 49, 0.15);
+    border: 1px solid rgba(255, 167, 49, 0.3);
+}
+
+.timeline-item.connected-block::before {
+    background: var(--color-primary);
+    box-shadow: 
+        0 0 0 2px var(--color-accent),
+        0 4px 12px rgba(255, 167, 49, 0.6);
+}
+
+/* ===== АНОНСЫ ===== */
+.anons-header {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-text-medium);
+    background: none !important;
+}
+
+.anons-content {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.anons-content p {
+    margin-bottom: 8px;
+}
+
+.anons-content .connected-block {
+    margin-left: -20px !important;
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.connected-block {
+    padding: 15px;
+    border: 2px dashed var(--color-border-dashed);
+    border-radius: var(--border-radius);
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== CTA КНОПКИ И СЕКЦИИ ===== */
+.cta-section {
+    padding: 80px 0;
+    background: var(--color-bg-alt);
+}
+
+.cta-final {
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-final h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: var(--color-text-dark);
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-text-white);
+    padding: 16px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 17px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-button);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+/* ===== ФУТЕР ===== */
+.footer {
+    text-align: center;
+    padding: 20px 20px;
+    background: var(--color-bg-dark);
+    color: #d1d5db;
+    margin-top: 20px;
+}
+
+.yorii {
+    font-size: 24px;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 900px) {
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .two-columns {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .program-timeline {
+        padding: 30px 20px !important;
+    }
+    
+    .timeline::before {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        padding-left: 50px;
+    }
+    
+    .timeline-item::before {
+        left: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .intro-text-wrapper,
+    .program-box,
+    .production-card,
+    .benefit-card,
+    .cta-final {
+        padding: 25px 20px;
+    }
+    
+    .intro-text-wrapper img {
+        float: none;
+        margin: 0 auto 20px;
+        display: block;
+    }
+}
+
+/* ===== ОПИСАНИЕ ПРОГРАММЫ ===== */
+.program-description {
+    background: var(--color-bg-cards);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-regular);
+    border: 1px solid var(--color-border);
+}
+
+.program-description p {
+    margin-bottom: 15px;
+    color: var(--color-text-medium);
+}
+
+.program-description p strong {
+    color: var(--color-text-dark);
+}
